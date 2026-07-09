@@ -1,0 +1,32 @@
+fastapi[standard]
+uvicorn[standard]
+
+# Database
+motor
+pymongo
+
+# Validation
+pydantic
+email-validator
+
+# Templates & Forms
+jinja2
+python-multipart
+
+# # Environment Variables
+# python-dotenv
+
+# # Authentication
+# passlib[bcrypt]
+# PyJWT
+
+# # HTTP Client
+# httpx
+
+# # Testing
+# pytest
+# pytest-asyncio
+
+# # Optional (if using SQL databases)
+# sqlalchemy
+# alembic

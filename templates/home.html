@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>All Students</h2>
+
+<form action="/search" method="GET">
+    <input
+        type="text"
+        name="search"
+        placeholder="Search by name,branch,semester"
+    >
+
+    <button type="submit">
+        Search
+    </button>
+</form>
+
+<br>
+
+    <form action="/filter" method="GET" class="d-flex align-items-center gap-2">
+
+    <select class="form-select w-auto" name="branch">
+        <option value="">All Branches</option>
+
+        <option value="CSE">CSE</option>
+
+        <option value="IT">IT</option>
+
+        <option value="ECE">ECE</option>
+
+        <option value="Mechanical">ME</option>
+
+        <option value="Civil">Civil</option>
+    </select>
+
+    <button class="btn btn-primary" type="submit">
+        Filter
+    </button>
+
+</form>
+
+<table border="1" cellpadding="8">
+
+<tr>
+    <th>Name</th>
+    <th>Age</th>
+    <th>Branch</th>
+    <th>Semester</th>
+    <th>CGPA</th>
+    <th>Actions</th>
+</tr>
+
+{% for student in allStudents %}
+
+<tr>
+
+<td>{{ student.name }}</td>
+
+<td>{{ student.age }}</td>
+
+<td>{{ student.branch }}</td>
+
+<td>{{ student.semester }}</td>
+
+<td>{{ student.CGPA }}</td>
+
+<td>
+
+<a href="/edit/{{ student.id }}">
+    Edit
+</a>
+
+<form
+action="/delete/{{ student.id }}"
+method="POST"
+style="display:inline;"
+>
+
+<button type="submit">
+Delete
+</button>
+
+</form>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+
+<div class="d-flex justify-content-center align-items-center mt-4">
+
+    <!-- Previous Button -->
+    {% if page > 1 %}
+        <a href="/?page={{ page-1 }}" class="btn btn-primary me-2">
+            Previous
+        </a>
+    {% endif %}
+
+    <!-- Current Page -->
+    <span class="fw-bold">
+        Page {{ page }} of {{ total_pages }}
+    </span>
+
+    <!-- Next Button -->
+    {% if page < total_pages %}
+        <a href="/?page={{ page+1 }}" class="btn btn-primary ms-2">
+            Next
+        </a>
+    {% endif %}
+
+</div>
+
+{% endblock %}
